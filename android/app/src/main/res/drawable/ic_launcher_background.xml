@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ランチャーアイコンの背景。統一枠のマスター（nefos-monitor.svg）の地を 1024 の座標のまま移したもの。
+     地は #1C1C1A。右上（中心 72%・28%、半径 62%、白 0.18）と左下（中心 28%・74%、半径 55%、白 0.10）のやわらかい光を重ねる。
+     枠の角丸（幅の 23.5%）と内側のハイライトは OS のアダプティブアイコンのマスクが形を決めるので入れない。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="#1C1C1A"
+        android:pathData="M0,0H1024V1024H0Z" />
+    <path android:pathData="M0,0H1024V1024H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="737.28"
+                android:centerY="286.72"
+                android:gradientRadius="634.88"
+                android:startColor="#2EFFFFFF"
+                android:endColor="#00FFFFFF" />
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0H1024V1024H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="286.72"
+                android:centerY="757.76"
+                android:gradientRadius="563.2"
+                android:startColor="#1AFFFFFF"
+                android:endColor="#00FFFFFF" />
+        </aapt:attr>
+    </path>
+</vector>
