@@ -22,18 +22,6 @@ tasks:
     cmds:
       - 'echo "frontend は generate で生成済み"'
 
-  generate:icons:
-    summary: appicon.png から Windows の `.ico` と macOS の `.icns` を生成する
-    run: once
-    dir: build
-    sources:
-      - "appicon.png"
-    generates:
-      - "darwin/icons.icns"
-      - "windows/icon.ico"
-    cmds:
-      - wails3 generate icons -input appicon.png -macfilename darwin/icons.icns -windowsfilename windows/icon.ico
-
   update:build-assets:
     summary: config.yml の info / protocols からビルドアセット（Info.plist・NSIS・desktop）を再生成する
     dir: build

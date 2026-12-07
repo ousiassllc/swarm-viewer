@@ -4,12 +4,12 @@ package main
 
 import (
 	"context"
-	_ "embed"
 	"fmt"
 	"os"
 
 	"github.com/wailsapp/wails/v3/pkg/services/notifications"
 
+	"github.com/ousiassllc/swarm-viewer/build"
 	"github.com/ousiassllc/swarm-viewer/internal/app"
 	"github.com/ousiassllc/swarm-viewer/internal/app/applog"
 	"github.com/ousiassllc/swarm-viewer/internal/app/compose"
@@ -29,9 +29,6 @@ const (
 	appID          = "com.ousiassllc.swarm-viewer"
 	appDescription = "swarm-console の read-only ビューア"
 )
-
-//go:embed build/appicon.png
-var appIcon []byte
 
 func main() {
 	// `wails3 dev` は Vite 用の FRONTEND_DEVSERVER_URL を設定する。この app は別プロセスのフロントエンドを持たず
@@ -71,7 +68,8 @@ func run() error {
 		Name:          appName,
 		Description:   appDescription,
 		UniqueID:      appID,
-		Icon:          appIcon,
+		Icon:          build.AppIcon,
+		DockIcon:      build.DockIcon,
 		Handler:       handler,
 		Logger:        log,
 		Notifications: notifSvc,

@@ -43,5 +43,5 @@ Nefos Monitor が同梱する第三者の成果物と、そのライセンス。
 |------|------|
 | 同梱物 | `static/src/img/lockup-light.svg`・`lockup-dark.svg`（画面上部・README のロゴ）、`build/appicon.png`・`build/windows/icon.ico`・`build/darwin/icons.icns`（デスクトップのアプリアイコン）、`android/app/src/main/res/drawable/ic_launcher_foreground.xml`（Android のランチャーアイコンの前景） |
 | 元 | Ousiass の Nefos ロゴ一式 v5c（monitor）。マークは手描きのベクター |
-| 加工 | アイコンのサイズ違い（ico・icns）は素材の PNG から作る。Android の前景は素材 SVG の輪と波のパスをそのまま移したもの（色・形は変えない） |
+| 加工 | デスクトップのアイコン（png・ico・icns）は渡された素材をそのまま置く。Android の前景は素材 SVG の輪と波のパスをそのまま移したもの（形は変えない。色は統一枠の素材に合わせて bone）。Android の背景は統一枠の地と光を移したもの |
 | 文字 | ロゴの文字（円形の o を除く）は Sora Light（SIL Open Font License 1.1）をアウトライン化したもの。原文は [`static/src/fonts/LICENSE-OFL-sora.txt`](static/src/fonts/LICENSE-OFL-sora.txt) |
