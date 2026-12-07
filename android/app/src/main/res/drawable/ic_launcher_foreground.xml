@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Nefos Monitor v5c のマーク（輪＋ゆるい波）。素材 monitor/light.svg の輪と波のパスを座標のままそのまま使う（1024 の座標を 108dp に当てる）。
      プリズムのにじみ（ぼかしの効果）はベクターで表せないので入れていない。波のパスは素材の座標を間引かずに使うため長い（lint の VectorPath を波の path だけ無視する）。
-     輪の外径は Nefos Inbox のランチャーアイコンにそろえて約 59.77dp（108dp の約 55%）。アダプティブアイコンの安全域（中央 66dp）の内側に、片側およそ 3dp の余白をとって収める。
-     素材の座標のままだと外径は 63.28dp（600 ÷ 1024 × 108）。Inbox の拡大率 0.09962264 ÷ 素材の拡大率（108 ÷ 1024）＝ 0.94457 を group で掛ける。マークの中心 (512, 512) は動かさない。
+     輪の外径は 45dp（108dp の約 41.7%）。アダプティブアイコンの安全域（中央 66dp）の内側に、片側およそ 10.5dp の余白をとって収め、マスクの縁に当たらないようにする。
+     素材の座標のままだと外径は 63.28dp（600 ÷ 1024 × 108）。45 ÷ 63.28 ＝ 0.71111（＝ 45 ÷ 108 × 1024 ÷ 600）を group で掛ける。波も同じ group の中なので同じ割合で縮む。マークの中心 (512, 512) は動かさない。
      モノクロ（テーマアイコン）の層も同じ drawable を使うので、同じ大きさになる。
      色は統一枠のマスター（nefos-monitor.svg）のグリフと同じ bone（#F5F5F4）。地は背景（ic_launcher_background.xml）の #1C1C1A の上に乗る。枠はアダプティブアイコンの形（OS のマスク）が与えるので、前景には足さない。 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -14,8 +14,8 @@
     <group
         android:pivotX="512"
         android:pivotY="512"
-        android:scaleX="0.94457"
-        android:scaleY="0.94457">
+        android:scaleX="0.71111"
+        android:scaleY="0.71111">
     <path
         android:fillColor="#F5F5F4"
         android:fillType="evenOdd"
