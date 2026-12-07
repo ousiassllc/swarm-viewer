@@ -9,7 +9,7 @@ type RGB struct{ R, G, B uint8 }
 // 値の一致は theme_test.go が app.css を読んで確かめる。
 func Bone(dark bool) RGB {
 	if dark {
-		return RGB{0x05, 0x05, 0x05}
+		return RGB{0x0E, 0x0E, 0x0E}
 	}
 	return RGB{0xF5, 0xF5, 0xF4}
 }

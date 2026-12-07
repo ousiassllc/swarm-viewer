@@ -74,9 +74,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --ink: #ffffff;
-    --bone: #050505;
+    --bone: #0e0e0e;
     --mute: #8b8b8e;
-    --surface: #141414;
+    --surface: #1c1c1a;
     --border: #2a2a2a;
     --accent: #f5f5f4;
     --accent-soft: #2a2a2a;

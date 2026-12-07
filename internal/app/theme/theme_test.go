@@ -26,3 +26,13 @@ func TestBoneMatchesAppCSS(t *testing.T) {
 		}
 	}
 }
+
+// ガイド（Issue #153）の値: ライトの地は #f5f5f4、ダークの地はベタの #0e0e0e。
+func TestBoneValues(t *testing.T) {
+	if got, want := Bone(false), (RGB{0xF5, 0xF5, 0xF4}); got != want {
+		t.Errorf("Bone(false) = %v, want %v", got, want)
+	}
+	if got, want := Bone(true), (RGB{0x0E, 0x0E, 0x0E}); got != want {
+		t.Errorf("Bone(true) = %v, want %v", got, want)
+	}
+}
