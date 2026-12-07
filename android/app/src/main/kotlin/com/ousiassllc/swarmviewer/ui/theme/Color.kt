@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.Color
 
 /**
  * Ousiass 共通デザインガイドのトークン（ライト / ダーク）。Material の既定色は使わず、ここの値から [ColorScheme] を組む。
- * ダークの地はベタの #0e0e0e、面は #1c1c1a。scrim は純黒（#000）を使わず、ライトは ink・ダークは bone（M3 が暗幕の不透明度を掛ける）。
+ * ダークの地はベタの #0e0e0e、面は #1c1c1a。scrim はライトが純黒（Color.Black）・ダークは bone（M3 が暗幕の不透明度を掛ける）。
  * accent は ink 自身（主ボタン・リンク・選択中）で、色味を持たせない。状態の区別は色だけに頼らず、必ずラベルを併記する。
  */
 private val InkLight = Color(0xFF050505)
@@ -88,7 +88,7 @@ internal val LightColors: ColorScheme =
         onErrorContainer = LightExtraColors.danger,
         outline = BorderLight,
         outlineVariant = BorderLight,
-        scrim = InkLight,
+        scrim = Color.Black,
         surfaceBright = SurfaceLight,
         surfaceDim = BoneLight,
         surfaceContainerLowest = SurfaceLight,
