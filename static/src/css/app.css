@@ -1,7 +1,8 @@
 @import "tailwindcss";
-/* フォント（@font-face）とモーション（indicator・フェード・リップル・モーダルのスクラム）は、行数の上限（300 行）のため別ファイルに分ける。 */
+/* フォント（@font-face）・モーション（indicator・フェード・リップル・モーダルのスクラム）・スクロールバーは、行数の上限（300 行）のため別ファイルに分ける。 */
 @import "./fonts.css";
 @import "./motion.css";
+@import "./scrollbar.css";
 
 /* Templ（.templ）が使うクラスを走査する。生成コード（*_templ.go）は gitignore 対象のため .templ を見る。 */
 @source "../../../internal/web";

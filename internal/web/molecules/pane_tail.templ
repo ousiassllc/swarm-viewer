@@ -15,7 +15,7 @@ templ PaneTail(p PaneTailProps) {
 		<pre
 			tabindex="0"
 			data-pane-tail
-			class="max-h-[60vh] min-w-0 overflow-auto whitespace-pre-wrap break-words rounded-md border border-border bg-surface p-3 font-mono text-xs text-ink"
+			class="scroll max-h-[60vh] min-w-0 overflow-auto whitespace-pre-wrap break-words rounded-md border border-border bg-surface p-3 font-mono text-xs text-ink"
 		>{ p.Text }</pre>
 		if p.Truncated {
 			<p class="text-xs text-mute">一部のみ表示</p>
