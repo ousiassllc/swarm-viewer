@@ -23,7 +23,11 @@ type Options struct {
 	Description string
 	// UniqueID は単一インスタンスの識別子（build/config.yml の productIdentifier と同じ）。
 	UniqueID string
-	Icon     []byte
+	// Icon はトレイ・ウィンドウ・Linux 用のアイコン。
+	Icon []byte
+	// DockIcon は macOS の起動中の Dock に出す画像。Wails は application.Options.Icon を Dock に渡して .icns を上書きするので、
+	// 別素材にしたいときだけ指定する（nil なら Icon）。トレイには渡さない。
+	DockIcon []byte
 	// Handler は WebView が話すアセットハンドラ。TCP ポートは開かない（NFR-SEC-3）。
 	Handler http.Handler
 	Logger  *slog.Logger
@@ -55,10 +59,14 @@ type Shell struct {
 // 引数を転送して終了するので、SQLite を開く前に呼ぶこと（二重起動で DB を同時に開かない。NFR-AVL-6）。
 func NewShell(o Options) *Shell {
 	s := &Shell{opts: o, built: make(chan struct{})}
+	appIcon := o.Icon
+	if len(o.DockIcon) > 0 {
+		appIcon = o.DockIcon
+	}
 	s.app = application.New(application.Options{
 		Name:        o.Name,
 		Description: o.Description,
-		Icon:        o.Icon,
+		Icon:        appIcon,
 		Logger:      o.Logger,
 		LogLevel:    slog.LevelWarn,
 		Services:    []application.Service{application.NewService(o.Notifications)},

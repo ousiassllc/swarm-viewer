@@ -9,6 +9,7 @@ import (
 
 	"github.com/wailsapp/wails/v3/pkg/services/notifications"
 
+	"github.com/ousiassllc/swarm-viewer/build"
 	"github.com/ousiassllc/swarm-viewer/internal/app"
 	"github.com/ousiassllc/swarm-viewer/internal/app/applog"
 	"github.com/ousiassllc/swarm-viewer/internal/app/compose"
@@ -67,7 +68,8 @@ func run() error {
 		Name:          appName,
 		Description:   appDescription,
 		UniqueID:      appID,
-		Icon:          appIcon,
+		Icon:          build.AppIcon,
+		DockIcon:      build.DockIcon,
 		Handler:       handler,
 		Logger:        log,
 		Notifications: notifSvc,
