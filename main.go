@@ -4,7 +4,6 @@ package main
 
 import (
 	"context"
-	_ "embed"
 	"fmt"
 	"os"
 
@@ -29,9 +28,6 @@ const (
 	appID          = "com.ousiassllc.swarm-viewer"
 	appDescription = "swarm-console の read-only ビューア"
 )
-
-//go:embed build/appicon.png
-var appIcon []byte
 
 func main() {
 	// `wails3 dev` は Vite 用の FRONTEND_DEVSERVER_URL を設定する。この app は別プロセスのフロントエンドを持たず
