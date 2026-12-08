@@ -92,7 +92,7 @@ func TestAlert_KindsHaveIconAndText(t *testing.T) {
 		// 出現はフェードイン（.fade-in）。ポーリングの再描画で繰り返さないために data-alert で app.js が見分ける（M5）。
 		webtest.MustContain(t, html, tt.role, tt.color, tt.icon, `<svg`, `aria-hidden="true"`, "&lt;b&gt;", "fade-in", "data-alert")
 		// ガイドの見本の形: surface 地・1px の border・左 3px の状態色・--r-md・文字は ink（状態色はアイコンと左の帯だけ）。
-		webtest.MustContain(t, html, "bg-surface", "border-border", "border-l-[3px]", "border-l-"+strings.TrimPrefix(tt.color, "text-"), "rounded-md", "text-ink")
+		webtest.MustContain(t, html, "surface-soft", "border-l-[3px]", "border-l-"+strings.TrimPrefix(tt.color, "text-"), "rounded-md", "text-ink")
 		// アイコンと文の間は見本の .al と同じ 12px（S2）。
 		webtest.MustContain(t, html, "items-start gap-3")
 		webtest.MustNotContain(t, html, "gap-2")
@@ -168,7 +168,7 @@ func TestButton_PrimaryHover(t *testing.T) {
 func TestConfirmDialog(t *testing.T) {
 	t.Parallel()
 	html := webtest.Render(t, atoms.ConfirmDialog())
-	webtest.MustContain(t, html, `<dialog id="confirm-dialog"`, "data-modal", "rounded-xl", "border border-border", "[box-shadow:var(--shadow-modal)]", "m-auto",
+	webtest.MustContain(t, html, `<dialog id="confirm-dialog"`, "data-modal", "rounded-xl", "surface-glass", "m-auto",
 		"data-confirm-title", "data-confirm-message", "data-confirm-action", "text-danger", "border-danger/45", `data-modal-result="cancel"`, "キャンセル")
 	webtest.MustNotContain(t, html, "<script", "onclick", "hx-on", " open")
 	// ガイドの見本の構造: ヘッダー（見出し＋閉じる × のアイコンボタン・下に線）・本文・フッター（右寄せ・ボタン間 8px・上に線）。幅は max 420px（26.25rem）。

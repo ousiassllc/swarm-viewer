@@ -20,11 +20,11 @@ type PaneCardProps struct {
 }
 
 func paneCardClass(p PaneCardProps) string {
-	base := "flex min-w-0 flex-col gap-1 rounded-lg border bg-surface p-4 text-sm"
+	base := "flex min-w-0 flex-col gap-1 rounded-lg surface-soft p-4 text-sm"
 	if p.Highlight {
 		return base + " border-warning ring-2 ring-warning/40"
 	}
-	return base + " border-border"
+	return base
 }
 
 func agentName(a *string) string {

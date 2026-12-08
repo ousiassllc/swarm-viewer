@@ -50,7 +50,7 @@ templ SkillPickerLoad(ref Ref, agent string) {
 
 // SkillSelected は選択済みのスキル。invoke を hidden で持ち、「変更」で一覧を取り直す。
 templ SkillSelected(ref Ref, agent, invoke string) {
-	<div class="flex flex-wrap items-center gap-2 rounded-md border border-border bg-surface p-3" data-skill-selected>
+	<div class="flex flex-wrap items-center gap-2 rounded-md surface-soft p-3" data-skill-selected>
 		<input type="hidden" name={ FieldSkill } value={ invoke }/>
 		<span class="min-w-0 flex-1 break-all font-mono text-sm text-ink">{ invoke }</span>
 		@atoms.Button(atoms.ButtonProps{Label: "変更", Size: atoms.ButtonSmall, Attrs: skillsGet(ref, agent, "click")})

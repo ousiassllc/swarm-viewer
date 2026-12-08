@@ -34,7 +34,7 @@ func pickAttrs(p AskCardProps, n int) map[string]string {
 // 操作の接続: 選択肢を大きなボタンで縦に並べ、押したらすぐ ask_pick を送る（確認なし。送信中は同じペインの全ボタンを無効にする）。
 // allows_custom なら「その他（自分で書く）」で自由入力を送れる。
 templ AskCard(p AskCardProps) {
-	<section class="flex min-w-0 flex-col gap-3 rounded-lg border border-warning bg-surface p-4" aria-label="質問" data-ask-card>
+	<section class="flex min-w-0 flex-col gap-3 rounded-lg surface-soft border-warning p-4" aria-label="質問" data-ask-card>
 		<p class="whitespace-pre-wrap break-words font-semibold text-ink" data-ask-question>{ p.Card.Question }</p>
 		if p.Ops {
 			<div class="flex flex-col gap-2">

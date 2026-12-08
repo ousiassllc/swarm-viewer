@@ -1,0 +1,151 @@
+/*
+ * ダークの地と面（Issue #164。Ousiass デザインガイド「ダークのページ背景とガラス」「ソフトガラスと不透明」）。ライトは変えない。
+ *
+ * 地: --bone（ダークは #0e0e0e）の上に、右上・左下の光、上下のフェード、粒の 5 枚を重ねる（`.page-bg`。layout.Base の先頭に置く）。
+ * 動きなし・pointer-events なし・内容より下（z-index: -1。body の背景は付けず、html の bg-bone が canvas に塗る）。ライトでは表示しない。
+ * 粒は CSP（default-src 'self'）のため data: URI でなく /static/img/grain.svg（static/src/img/grain.svg）で配る。
+ * 粒の mix-blend-mode はコンテナ内で混ざるので、コンテナ自身に地の色を塗る（塗らないと透明に重なって粒が出ない）。
+ *
+ * 面は三段。クラスはライトでは従来どおりの見た目（surface の地・1px の --border）で、ダークだけ値が変わる:
+ *   .surface-glass … 浮かぶ面（モーダル）。ライトは --shadow-modal の影。
+ *   .toast         … 浮かぶ面（トースト）。ライトは ink 地に bone 字。
+ *   .surface-soft  … ソフトガラス（ペイン一覧・カード・設定のパネル・アラート）。
+ *   .surface-solid … 不透明（ペインのログ）。文字がびっしり詰まった面だけ。
+ * backdrop-filter が使えない環境では、不透明の --surface に縁とハイライトを付けた形に落とす。
+ */
+@layer components {
+  .surface-soft,
+  .surface-solid,
+  .surface-glass,
+  details.acc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .surface-glass {
+    box-shadow: var(--shadow-modal);
+  }
+
+  .toast {
+    background: var(--ink);
+    color: var(--bone);
+  }
+
+  .page-bg {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .page-bg {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--bone);
+    }
+
+    .page-bg > * {
+      position: absolute;
+    }
+
+    .page-bg-glow-tr {
+      top: -33%;
+      right: -25%;
+      width: 120vh;
+      height: 120vh;
+      border-radius: 50%;
+      filter: blur(64px);
+      opacity: 0.18;
+      background: radial-gradient(
+        circle at center,
+        rgba(245, 245, 244, 0.45),
+        transparent 60%
+      );
+    }
+
+    .page-bg-glow-bl {
+      bottom: -33%;
+      left: -25%;
+      width: 100vh;
+      height: 100vh;
+      border-radius: 50%;
+      filter: blur(64px);
+      opacity: 0.1;
+      background: radial-gradient(
+        circle at center,
+        rgba(245, 245, 244, 0.4),
+        transparent 65%
+      );
+    }
+
+    .page-bg-fade-top {
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 40px;
+      background: linear-gradient(
+        to bottom,
+        rgba(14, 14, 14, 0.85),
+        transparent
+      );
+    }
+
+    .page-bg-fade-bottom {
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 48px;
+      background: linear-gradient(to top, rgba(14, 14, 14, 0.9), transparent);
+    }
+
+    .page-bg-grain {
+      inset: 0;
+      mix-blend-mode: overlay;
+      opacity: 0.13;
+      background-image: url("../img/grain.svg");
+      background-size: 160px 160px;
+    }
+
+    .surface-soft,
+    details.acc {
+      background: var(--surface-soft);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      backdrop-filter: blur(20px) saturate(1.4);
+      border-color: var(--surface-soft-border);
+      box-shadow: inset 0 1px 0 var(--surface-soft-highlight);
+    }
+
+    .surface-solid {
+      border-color: var(--surface-border);
+      box-shadow: inset 0 1px 0 var(--surface-highlight);
+    }
+
+    .surface-glass,
+    .toast {
+      background: rgba(20, 20, 18, 0.42);
+      -webkit-backdrop-filter: blur(28px) saturate(1.7);
+      backdrop-filter: blur(28px) saturate(1.7);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .toast {
+      color: var(--ink);
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      .surface-soft,
+      details.acc,
+      .surface-glass,
+      .toast {
+        background: var(--surface);
+        border-color: var(--surface-border);
+        box-shadow: inset 0 1px 0 var(--surface-highlight);
+      }
+    }
+  }
+}

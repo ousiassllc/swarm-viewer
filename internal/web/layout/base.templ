@@ -41,7 +41,7 @@ func csrfHeaders(token string) string {
 //   - <body>: hx-headers で全リクエストに X-CSRF-Token を付け、response-targets 拡張と、退出のフェードを待つ leave-fade 拡張（app.js。response-targets の後に動く順で並べる）を有効にする
 //   - スクリプトは htmx.min.js・response-targets.min.js・app.js・modal.js の外部ファイルだけ（インラインスクリプト・hx-on を使わない）
 //
-// 子要素は <main id="main"> に入る。<main> の上に Nefos Monitor のロゴ（ロックアップ）を置く。背景はテーマの色（--bone）と同じ画像で、ダークは picture の prefers-color-scheme で専用の画像に切り替える（JS なし。CSP の img は default-src 'self'）。ロゴは #main の外なので、画面の差し替えでは消えない。四辺のガターは幅の区分で Compact 16・Medium（600px〜）24・Expanded（840px〜）32（NFR-DSG-10。Android と同じ境目）。
+// 子要素は <main id="main"> に入る。<main> の上に Nefos Monitor のロゴ（ロックアップ）を置く。背景は、ライトはテーマの色（--bone）と同じ画像。ダークは背景を塗らない画像（task generate が lockup-dark.svg から全面の rect を外して配る）で、ダークの地（光・粒）に重なる。ダークへは picture の prefers-color-scheme で切り替える（JS なし。CSP の img は default-src 'self'）。ロゴは #main の外なので、画面の差し替えでは消えない。四辺のガターは幅の区分で Compact 16・Medium（600px〜）24・Expanded（840px〜）32（NFR-DSG-10。Android と同じ境目）。
 templ Base(p BaseProps) {
 	<!DOCTYPE html>
 	<html lang="ja" class="bg-bone">
@@ -58,10 +58,11 @@ templ Base(p BaseProps) {
 			<script src={ paths.StaticModalJS } defer></script>
 		</head>
 		<body
-			class="min-h-screen bg-bone text-ink antialiased"
+			class="min-h-screen text-ink antialiased"
 			hx-headers={ csrfHeaders(p.CSRFToken) }
 			hx-ext="response-targets, leave-fade"
 		>
+			@pageBackground()
 			<div id={ atoms.ToastContainerID } class={ atoms.ToastContainerClass } aria-live="polite"></div>
 			@atoms.ConfirmDialog()
 			<div class="mx-auto flex max-w-6xl flex-col gap-4 p-4 medium:p-6 expanded:p-8">
@@ -75,4 +76,16 @@ templ Base(p BaseProps) {
 			</div>
 		</body>
 	</html>
+}
+
+// pageBackground はダークの地（ガイド「ダークのページ背景」）の 5 枚: 右上・左下の光、上下のフェード、粒。ライトでは表示しない（surface.css）。
+// 固定・動きなし・pointer-events なしで、内容より下（z-index: -1。地の色は html の bg-bone が canvas に塗るので body の背景の裏に隠れない）。
+templ pageBackground() {
+	<div class="page-bg" aria-hidden="true">
+		<div class="page-bg-glow-tr"></div>
+		<div class="page-bg-glow-bl"></div>
+		<div class="page-bg-fade-top"></div>
+		<div class="page-bg-fade-bottom"></div>
+		<div class="page-bg-grain"></div>
+	</div>
 }

@@ -140,9 +140,10 @@ swarm-viewer/
 │       ├── layout/              #   base（head・htmx・CSP meta・CSRF meta）
 │       └── webtest/             #   コンポーネントテスト用の共通ヘルパー（テストコードからだけ使う）
 └── static/
-    ├── src/css/app.css          # Tailwind エントリ（`fonts.css`・`motion.css` を import。linterly の 1 ファイル 300 行の上限のための分割）
+    ├── src/css/app.css          # Tailwind エントリ（`fonts.css`・`motion.css`・`scrollbar.css`・`surface.css` を import。linterly の 1 ファイル 300 行の上限のための分割）
     ├── src/css/fonts.css        # `@font-face`
     ├── src/css/motion.css       # モーションのトークン・アニメーション
+    ├── src/css/surface.css      # ダークの地（光・フェード・粒）と面の三段（ガラス・ソフトガラス・不透明）。粒は `src/img/grain.svg`
     ├── src/fonts/               # Sora・Noto Sans JP・JetBrains Mono・Symbols Nerd Font Mono（woff2）と各ライセンス原文（OFL・MIT。コミットする）
     └── dist/                    # ビルド成果物（go:embed 対象）
         ├── js/htmx.min.js
