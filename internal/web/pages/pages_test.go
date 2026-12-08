@@ -182,8 +182,8 @@ func TestPairingDraft_IsModalOverPairingForm(t *testing.T) {
 		`id="draft-discard"`, "この接続を追加しますか？",
 	)
 	// フッターのボタン列は 8px（ガイド S2）で上に 1px の線。ヘッダーに閉じる × ボタン（ガイド O2 の見本）。
-	// モーダル内の入れ子パネルは --bone・1px の border・--r-md で、surface のカードにしない（ガイド §4・S1・S3）。
-	webtest.MustContain(t, html, `<footer class="flex items-center justify-end gap-2 border-t border-border px-5 py-3">`, `<header class="flex items-center justify-between`, `aria-label="閉じる"`, "data-modal-close", "rounded-md border border-border bg-bone p-4")
+	// モーダル内の入れ子パネルは、ライトは --bone・1px の border・--r-md（surface のカードにしない。ガイド §4・S1・S3）、ダークは枠・地・内側の余白を外して本文の余白だけで分ける（Issue #166）。
+	webtest.MustContain(t, html, `<footer class="flex items-center justify-end gap-2 border-t border-border px-5 py-3">`, `<header class="flex items-center justify-between`, `aria-label="閉じる"`, "data-modal-close", "rounded-md border border-border bg-bone p-4 text-sm dark:border-0 dark:bg-transparent dark:p-0")
 	webtest.MustNotContain(t, html, "gap-3", "rounded-lg border border-border bg-surface")
 	webtest.MustNotContain(t, html, "<h1 class=\"text-lg font-semibold text-ink\">この接続を追加しますか？")
 	webtest.MustNotContain(t, webtest.Render(t, pages.PairingDraftContent(pages.DraftProps{DraftID: "d"})), "保存済みの接続")

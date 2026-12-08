@@ -8,7 +8,7 @@ type PaneTailProps struct {
 	Truncated bool
 }
 
-// PaneTail はペインの最後の数行を等幅で表示する。スマホ幅でも横にはみ出さず（折り返し・必要なら内側でスクロール）、
+// PaneTail はペインの最後の数行を等幅で表示する。ログは 12px（text-xs）のまま残す（ガイド T9 の 14px 以上に対する承認済みの逸脱。docs/requirements/non-functional.md §11。Issue #166）。スマホ幅でも横にはみ出さず（折り返し・必要なら内側でスクロール）、
 // キーボードで内側をスクロールできる（tabindex=0）。
 templ PaneTail(p PaneTailProps) {
 	<section class="flex min-w-0 flex-col gap-1" aria-label="ペインの出力">
