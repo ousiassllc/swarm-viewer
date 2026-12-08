@@ -112,7 +112,7 @@ func panePosKey(pos string) (rank, num int) {
 
 // attentionBoxClass は 2 グループの間にだけ区切り線（divide-y）を入れる。片方だけなら線を出さない。
 func attentionBoxClass(g attentionGroups) string {
-	base := "flex flex-col rounded-lg border border-border bg-surface"
+	base := "flex flex-col rounded-lg surface-soft"
 	if len(g.Panes) > 0 && len(g.Agents) > 0 {
 		return base + " divide-y divide-border"
 	}

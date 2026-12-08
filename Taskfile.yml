@@ -40,7 +40,8 @@ tasks:
             ["static/src/js/modal.js", "static/dist/js/modal.js"],
             // ロゴ（Nefos Monitor v5c のロックアップ。ライト・ダーク）。layout の logo が /static/img/ で参照する。
             ["static/src/img/lockup-light.svg", "static/dist/img/lockup-light.svg"],
-            ["static/src/img/lockup-dark.svg", "static/dist/img/lockup-dark.svg"],
+            // ダークの地の粒（surface.css の .page-bg-grain が ../img/grain.svg で参照する）。
+            ["static/src/img/grain.svg", "static/dist/img/grain.svg"],
             // Nerd Font の Symbols Only（PUA のアイコン）。app.css の @font-face が ../fonts/ で参照する。
             ["static/src/fonts/SymbolsNerdFontMono-Regular.woff2", "static/dist/fonts/SymbolsNerdFontMono-Regular.woff2"],
             // Ousiass デザインガイドの書体（Sora・Noto Sans JP の JIS X 0208 サブセット・JetBrains Mono。いずれも SIL OFL）。
@@ -53,6 +54,11 @@ tasks:
           for (const [from, to] of copies) {
             await Bun.write(to, Bun.file(from));
           }
+          // ダークのロゴは、ダークの地（光・粒）の上に重なるよう、背景の塗り（#0e0e0e の全面 rect）を外して配る。素材（README が使う）は変えない。
+          const dark = await Bun.file("static/src/img/lockup-dark.svg").text();
+          const clear = dark.replace(/<rect width="2000" height="560" fill="#0e0e0e"\/>\n?/, "");
+          if (clear === dark) throw new Error("lockup-dark.svg に背景の rect が無い");
+          await Bun.write("static/dist/img/lockup-dark.svg", clear);
         '
 
   fmt:

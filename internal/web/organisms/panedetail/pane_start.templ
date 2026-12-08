@@ -127,7 +127,7 @@ templ DirPickerLoad(ref Ref) {
 
 // DirSelected は選択済みのフォルダ。cwd を hidden で持ち、「変更」でピッカーを開き直す。
 templ DirSelected(ref Ref, cwd string) {
-	<div class="flex flex-wrap items-center gap-2 rounded-md border border-border bg-surface p-3" data-dir-selected>
+	<div class="flex flex-wrap items-center gap-2 rounded-md surface-soft p-3" data-dir-selected>
 		<input type="hidden" name={ FieldCwd } value={ cwd }/>
 		<span class="min-w-0 flex-1 break-all font-mono text-sm text-ink">{ cwd }</span>
 		@atoms.Button(atoms.ButtonProps{Label: "変更", Size: atoms.ButtonSmall, Attrs: dirsGet(ref, "", false)})

@@ -58,10 +58,11 @@ templ Base(p BaseProps) {
 			<script src={ paths.StaticModalJS } defer></script>
 		</head>
 		<body
-			class="min-h-screen bg-bone text-ink antialiased"
+			class="min-h-screen text-ink antialiased"
 			hx-headers={ csrfHeaders(p.CSRFToken) }
 			hx-ext="response-targets, leave-fade"
 		>
+			@pageBackground()
 			<div id={ atoms.ToastContainerID } class={ atoms.ToastContainerClass } aria-live="polite"></div>
 			@atoms.ConfirmDialog()
 			<div class="mx-auto flex max-w-6xl flex-col gap-4 p-4 medium:p-6 expanded:p-8">
@@ -75,4 +76,16 @@ templ Base(p BaseProps) {
 			</div>
 		</body>
 	</html>
+}
+
+// pageBackground はダークの地（ガイド「ダークのページ背景」）の 5 枚: 右上・左下の光、上下のフェード、粒。ライトでは表示しない（surface.css）。
+// 固定・動きなし・pointer-events なしで、内容より下（z-index: -1。地の色は html の bg-bone が canvas に塗るので body の背景の裏に隠れない）。
+templ pageBackground() {
+	<div class="page-bg" aria-hidden="true">
+		<div class="page-bg-glow-tr"></div>
+		<div class="page-bg-glow-bl"></div>
+		<div class="page-bg-fade-top"></div>
+		<div class="page-bg-fade-bottom"></div>
+		<div class="page-bg-grain"></div>
+	</div>
 }
